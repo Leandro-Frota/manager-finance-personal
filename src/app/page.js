@@ -1,14 +1,19 @@
 "use client";
 import { useState } from "react";
 import { ExpenseForm } from "./componentes/ExpenseForm";
+import { ExpenseList } from "./componentes/ExpenseList";
 
 export default function Home() {
   const [expenses, setExpenses] = useState([]);
 
-  console.log("Expenses:", expenses);
-
   const handleAddExpense = (expense) => {
     setExpenses((prevExpenses) => [...prevExpenses, expense]);
+  };
+
+  const handleDeleteExpense = (expenseId) => {
+    setExpenses((prevExpenses) =>
+      prevExpenses.filter((expense) => expense.id !== expenseId),
+    );
   };
   return (
     <main className="flex min-h-screen flex-col items-center justify-between p-12">
@@ -21,14 +26,7 @@ export default function Home() {
           0,
         )}
       </p>
-      <ul>
-        {expenses.map((expense, index) => (
-          <li key={expense.id || index}>
-            {expense.description} - {expense.category} - R${expense.amount} -{" "}
-            {expense.date}
-          </li>
-        ))}
-      </ul>
+      <ExpenseList expenses={expenses} onDeleteExpense={handleDeleteExpense} />
     </main>
   );
 }
