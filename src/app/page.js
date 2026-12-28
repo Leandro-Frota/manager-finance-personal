@@ -17,7 +17,7 @@ export default function Home() {
     );
   };
   const valueTotal = expenses.reduce(
-    (total, expense) => total + parseFloat(expense.amount),
+    (total, expense) => total + expense.amount,
     0,
   );
   return (
@@ -25,8 +25,7 @@ export default function Home() {
       <h1>Gestor Financeiro</h1>
       <ExpenseForm onAddExpense={handleAddExpense} />
       <p className="text-center">
-        Total de despesas:{" "}
-        {formatCurrency(valueTotal)}
+        Total de despesas: {formatCurrency(valueTotal)}
       </p>
       <ExpenseList expenses={expenses} onDeleteExpense={handleDeleteExpense} />
     </main>
