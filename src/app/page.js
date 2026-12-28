@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { ExpenseForm } from "./componentes/ExpenseForm";
-import { ExpenseList } from "./componentes/ExpenseList";
+import { ExpenseForm } from "@/components/ExpenseForm";
+import { ExpenseList } from "@/components/ExpenseList";
 import { formatCurrency } from "@/utils/formatters";
 
 export default function Home() {
