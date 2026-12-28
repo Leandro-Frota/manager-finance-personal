@@ -29,6 +29,11 @@ export function ExpenseForm({ onAddExpense }) {
       amount: Number(amount),
       date: date,
     });
+
+    setDescription("");
+    setCategory(CATEGORIAS[0]);
+    setAmount("");
+    setDate("");
   };
   return (
     <form className="space-y-4" onSubmit={handleSubmit}>
